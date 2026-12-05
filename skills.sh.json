@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Floorplan MD",
+      "description": "Describe rooms in a short text file and get a clean, scaled floor plan.",
+      "skills": ["floorplan-md"]
+    }
+  ]
+}

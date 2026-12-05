@@ -1,0 +1,105 @@
+# A fictional three-bedroom bungalow. Lengths are in metres.
+# The living room is a polygon with a cut corner, so its walls are numbered:
+# wall 1 runs from point 1 to point 2, wall 2 from point 2 to point 3, and so on.
+title: Family house, 12 Larch Row
+subtitle: A fictional three-bedroom bungalow
+units: m
+theme: nordic
+north: 0
+drawn_by: floorplan-md example
+date: "2026-03-01"
+
+rooms:
+  - name: Bedroom 1
+    rect: [0, 0, 3.8, 3.6]
+    windows:
+      - { wall: north, at: 1.1, width: 1.5 }
+      - { wall: west, at: 1.3, width: 1.2 }
+    doors:
+      - { wall: south, at: 2.7, width: 0.9, hinge: end }
+    furniture:
+      - { type: bed-king, at: [1.0, 0.1] }
+      - { type: coffee-table, at: [0.5, 0.12], size: [0.4, 0.4] }
+      - { type: coffee-table, at: [2.85, 0.12], size: [0.4, 0.4] }
+      - { type: wardrobe, at: [0.2, 2.9], rotate: 180 }
+
+  - name: Bathroom
+    rect: [3.8, 0, 1.8, 3.6]
+    windows:
+      - { wall: north, at: 0.6, width: 0.6 }
+    doors:
+      - { wall: south, at: 0.5, width: 0.8, swing: out }
+    furniture:
+      - { type: bath, at: [0.95, 0.1], rotate: 90 }
+      - { type: basin, at: [0.1, 0.4], rotate: 270 }
+      - { type: toilet, at: [0.1, 1.5], rotate: 270 }
+      - { type: shower, at: [0.15, 2.4] }
+
+  - name: Bedroom 2
+    rect: [5.6, 0, 2.8, 3.6]
+    windows:
+      - { wall: north, at: 0.8, width: 1.2 }
+    doors:
+      - { wall: south, at: 1.0, width: 0.9, swing: in }
+    furniture:
+      - { type: bed-double, at: [0.45, 0.1] }
+      - { type: wardrobe, at: [2.1, 1.6], rotate: 90 }
+
+  - name: Bedroom 3
+    rect: [8.4, 0, 2.6, 3.6]
+    windows:
+      - { wall: north, at: 0.7, width: 1.2 }
+      - { wall: east, at: 1.0, width: 1.0 }
+    doors:
+      - { wall: south, at: 0.7, width: 0.9, swing: in }
+    furniture:
+      - { type: bed-single, at: [0.2, 0.1] }
+      - { type: desk, at: [1.8, 0.2], rotate: 90, chairs: 1 }
+
+  - name: Hall
+    rect: [0, 3.6, 11, 1.2]
+    doors:
+      - { wall: west, at: 0.1, width: 1.0, swing: in }
+    furniture:
+      - { type: plant, at: [10.3, 0.35], size: [0.5, 0.5] }
+
+  - name: Kitchen
+    rect: [0, 4.8, 2.8, 3.6]
+    windows:
+      - { wall: west, at: 1.0, width: 1.2 }
+      - { wall: south, at: 0.8, width: 1.2 }
+    doors:
+      - { wall: north, at: 1.6, width: 0.9, swing: out }
+      - { wall: east, at: 1.0, width: 1.4, type: opening }
+    furniture:
+      - { type: counter, at: [0.1, 0.6], size: [2.1, 0.6], rotate: 270 }
+      - { type: sink, at: [0.12, 0.9], rotate: 270, size: [0.8, 0.5] }
+      - { type: hob, at: [0.1, 1.9], rotate: 270 }
+      - { type: fridge, at: [0.1, 2.8], rotate: 270 }
+      - { type: island, at: [1.5, 1.2], size: [0.8, 1.4] }
+
+  - name: Dining room
+    rect: [2.8, 4.8, 2.2, 3.6]
+    windows:
+      - { wall: south, at: 0.5, width: 1.2 }
+    doors:
+      - { wall: north, at: 0.5, width: 1.4, type: double, swing: out }
+      - { wall: east, at: 0.8, width: 2.0, type: opening }
+    furniture:
+      - { type: table-rect, at: [0.65, 0.9], size: [1.8, 0.9], rotate: 90, chairs: 6 }
+
+  - name: Living room
+    points: [[5, 4.8], [11, 4.8], [11, 7.2], [9.6, 8.4], [5, 8.4]]
+    windows:
+      - { wall: 3, at: 0.3, width: 1.2 }       # the cut corner
+      - { wall: 4, at: 1.0, width: 2.0 }
+      - { wall: 2, at: 0.5, width: 1.4 }
+    doors:
+      - { wall: 1, at: 1.0, width: 1.0, swing: out }
+    furniture:
+      - { type: rug, at: [1.6, 0.7], size: [2.8, 2.2] }
+      - { type: sofa, at: [1.1, 0.7], rotate: 270, size: [2.2, 0.9] }
+      - { type: coffee-table, at: [2.6, 1.2], size: [0.6, 1.0] }
+      - { type: armchair, at: [3.7, 0.4] }
+      - { type: tv-unit, at: [5.5, 1.1], rotate: 90, size: [1.4, 0.4] }
+      - { type: plant, at: [4.9, 2.1], size: [0.5, 0.5] }

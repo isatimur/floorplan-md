@@ -1,0 +1,20 @@
+name: Feature request
+description: A new theme, a new field, or a change to the skill.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need
+      description: What are you trying to make? What can you not do today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How could it work? For a theme, a photo or a link to a printed piece in that style helps.
+  - type: textarea
+    id: other
+    attributes:
+      label: Anything else

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/isatimur/floorplan-md/security/advisories/new
+    about: Please report security problems in private, not in a public issue.
+  - name: Input format reference
+    url: https://github.com/isatimur/floorplan-md/blob/main/skills/floorplan-md/references/schema.md
+    about: Every field the input JSON can hold.

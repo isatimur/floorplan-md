@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floorplan MD · Describe rooms in a short text file and get a clean, scaled floor plan.</title>
+<meta name="description" content="Describe rooms in a short text file and get a clean, scaled floor plan. An open-source agent skill and zero-dependency Node CLI. An illustration, not a survey.">
+<link rel="canonical" href="https://isatimur.github.io/floorplan-md/">
+<meta name="theme-color" content="#0b1d33">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Floorplan MD">
+<meta property="og:description" content="Describe rooms in a short text file and get a clean, scaled floor plan.">
+<meta property="og:url" content="https://isatimur.github.io/floorplan-md/">
+<meta property="og:image" content="https://isatimur.github.io/floorplan-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Floorplan MD: a fictional studio flat drawn as a scaled floor plan in two themes, next to the words Describe rooms in a short text file and get a clean, scaled floor plan.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="floorplan-md home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M3 3h26v26H3z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3 17h13v12M16 17V3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M22 29a6 6 0 0 1 6-6" fill="none" stroke="#d8342c" stroke-width="2"/></svg>floorplan<span>-md</span></a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/floorplan-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Open-source agent skill</p>
+        <h1 id="hero-title">Describe rooms in a short text file and get a clean, <em>scaled</em> floor plan.</h1>
+        <p class="lede">Tell your coding agent about a home in plain words. It writes a small YAML file, checks the walls and doors, and draws a sheet you can print: wall thickness, door swings, areas, dimensions and a scale bar, at a standard scale.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="https://github.com/isatimur/floorplan-md">Read the source</a>
+        </div>
+        <p class="one-liner"><code>npx github:isatimur/floorplan-md render plan.yaml --out plan.html</code></p>
+        <p class="caveat"><b>An illustration, not a survey.</b> Every sheet says so. The examples are invented homes.</p>
+      </div>
+
+      <div class="hero-art">
+        <figure class="plate">
+          <a href="examples/studio-flat-estate.html" aria-label="Open the studio flat sheet">
+            <img src="shots/estate.jpg" width="1686" height="1191" alt="A fictional studio flat as a floor plan in the estate theme: tinted rooms, charcoal walls, door swings, furniture, an 8.20 metre dimension line and a navy title block that states the scale 1:50">
+          </a>
+          <ol class="pins" aria-label="What the sheet shows">
+            <li class="pin pin-1"><span>1</span><i>Door swings and windows</i></li>
+            <li class="pin pin-2"><span>2</span><i>Areas, worked out inside the walls</i></li>
+            <li class="pin pin-3"><span>3</span><i>The scale, stated and drawn</i></li>
+          </ol>
+        </figure>
+        <pre class="yaml" aria-label="Part of the plan file behind the sheet"><code><b>title:</b> Studio flat, 4B Wren Court
+<b>rooms:</b>
+  - <b>name:</b> Kitchen
+    <b>rect:</b> [5, 0, 3, 2]
+    <b>windows:</b>
+      - { <b>wall:</b> north, <b>at:</b> 0.9 }</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="dim"><span>01</span> How it works</p>
+      <h2 id="how-title">Three steps from a description to a sheet.</h2>
+      <ol class="steps">
+        <li class="step">
+          <p class="step-no">Step 1</p>
+          <h3>Describe</h3>
+          <p>Say what the rooms measure and how they connect. Your agent writes them down as a short file. Rooms that share a wall share an edge.</p>
+          <pre><code>- name: Hall
+  rect: [5, 2, 3, 1.2]
+  doors:
+    - { wall: east, at: 0.15, width: 0.95 }</code></pre>
+        </li>
+        <li class="step">
+          <p class="step-no">Step 2</p>
+          <h3>Check</h3>
+          <p>The engine checks the geometry before it draws. It catches rooms that overlap, doors that are not on a wall, and outlines that do not close.</p>
+          <pre><code>error: plan.yaml: 1 problem
+  - "Kitchen" overlaps "Hall" by about 2.0 m²;
+    rooms may touch along a wall but must
+    not share floor</code></pre>
+        </li>
+        <li class="step">
+          <p class="step-no">Step 3</p>
+          <h3>Print</h3>
+          <p>The sheet fits A4, A3 or US Letter at the largest standard scale that fits, and says which. One sheet for each floor, all at one scale.</p>
+          <pre><code>wrote plan.html: theme estate,
+A4 landscape, scale 1:50, 1 sheet</code></pre>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="facts-band" aria-labelledby="facts-title">
+    <div class="wrap">
+      <p class="dim"><span>02</span> What is on the sheet</p>
+      <h2 id="facts-title" class="visually-first">Everything a plan needs, nothing it does not.</h2>
+      <ul class="facts">
+        <li><b>Walls with weight.</b> Thick outside walls, thin inside walls, mitred corners. Areas are worked out inside the walls, in m² or ft².</li>
+        <li><b>Doors and windows.</b> Single, double and sliding doors with their swing, openings, and window marks. Cut into the wall where you put them.</li>
+        <li><b>31 furniture symbols.</b> Beds, sofas, kitchens, bathrooms, stairs. Tables take chairs, and any item repeats into rows.</li>
+        <li><b>Real scales.</b> 1:20 to 1:500 in metres, and feet-and-inches scales too. The sheet turns to fit.</li>
+        <li><b>Dimensions and a title block.</b> Overall dimension lines, a scale bar, a north arrow, and the plan, sheet and area.</li>
+        <li><b>Any script.</b> User text is escaped, and Arabic or Hebrew pages run right to left. No dependencies, no network needed to run.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="themes" class="band" aria-labelledby="themes-title">
+    <div class="wrap">
+      <p class="dim"><span>03</span> Five themes</p>
+      <h2 id="themes-title">Same plan, five hands.</h2>
+      <p class="section-lede">Each theme has its own type, colour and linework. Every image here is real output from the engine. Open one to see the whole sheet.</p>
+      <div class="themes">
+        <figure>
+          <a href="examples/studio-flat-blueprint.html"><img src="shots/blueprint.jpg" width="1686" height="1191" loading="lazy" alt="Blueprint theme: white linework on cyanotype blue with a drafting grid, hatched walls and a monospace title block"></a>
+          <figcaption><b>blueprint</b> White linework on cyanotype blue. A grid, hatched walls, condensed capitals.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/studio-flat-estate.html"><img src="shots/estate.jpg" width="1686" height="1191" loading="lazy" alt="Estate theme: soft floor tints by room type, charcoal walls and a navy title band with a serif title"></a>
+          <figcaption><b>estate</b> The clean agent brochure. Floor tints, charcoal walls, a navy title band.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/studio-flat-sketch.html"><img src="shots/sketch.jpg" width="1686" height="1191" loading="lazy" alt="Sketch theme: pencil lines with a hand-drawn wobble on graph paper, marker-yellow room washes and handwriting"></a>
+          <figcaption><b>sketch</b> Pencil on graph paper. Wobbly lines, marker washes, handwriting.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/studio-flat-mono.html"><img src="shots/mono.jpg" width="1686" height="1191" loading="lazy" alt="Mono theme: black on white with solid walls, hairline furniture, wide capitals and crop marks"></a>
+          <figcaption><b>mono</b> The architect's sheet. Black on white, solid walls, crop marks.</figcaption>
+        </figure>
+        <figure>
+          <a href="examples/studio-flat-nordic.html"><img src="shots/nordic.jpg" width="1686" height="1191" loading="lazy" alt="Nordic theme: oak and birch floors, sage rooms, pine-green walls and a mustard accent in rounded type"></a>
+          <figcaption><b>nordic</b> Oak and birch floors, sage rooms, pine walls, a mustard accent.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="examples" aria-labelledby="examples-title">
+    <div class="wrap">
+      <p class="dim"><span>04</span> Examples</p>
+      <h2 id="examples-title">Five invented homes.</h2>
+      <p class="section-lede">Each one is a short YAML file in the <a href="https://github.com/isatimur/floorplan-md/tree/main/examples">examples folder</a>. Open a sheet, or read the file and make your own.</p>
+      <div class="examples">
+        <article class="ex">
+          <a href="examples/studio-flat-estate.html"><img src="shots/studio-flat.jpg" width="1686" height="1191" loading="lazy" alt="The studio flat sheet: five rooms and a balcony with furniture, drawn at 1:50 on A4"></a>
+          <h3>Studio flat</h3>
+          <p>One room, a kitchen, a bath, a hall and a balcony. Sliding door, open kitchen. Metres, 1:50.</p>
+        </article>
+        <article class="ex">
+          <a href="examples/family-house-nordic.html"><img src="shots/family-house.jpg" width="1686" height="1191" loading="lazy" alt="The family house sheet: a three-bedroom bungalow with a living room that has a cut corner, drawn at 1:75"></a>
+          <h3>Three-bedroom house</h3>
+          <p>A bungalow with a cut-corner living room, drawn as a polygon. Doors that swing out, windows on a bay. 1:75.</p>
+        </article>
+        <article class="ex">
+          <a href="examples/cafe-mono.html"><img src="shots/cafe.jpg" width="1686" height="1191" loading="lazy" alt="The café sheet: a café floor with tables and chairs, a bar, a kitchen, toilets and a terrace, drawn at 1:75"></a>
+          <h3>Café layout</h3>
+          <p>Twenty-eight seats, a bar and a terrace. Tables and chairs come from one line each. 1:75.</p>
+        </article>
+        <article class="ex">
+          <a href="examples/community-hall-blueprint.html"><img src="shots/community-hall.jpg" width="1686" height="1191" loading="lazy" alt="The village hall sheet: rows of chairs facing a stage, with a kitchen, cloakroom and toilets, drawn at one eighth inch to the foot"></a>
+          <h3>Community hall</h3>
+          <p>A talk set out with 144 chairs in two blocks. In feet, at 1/8 inch to the foot (1:96).</p>
+        </article>
+        <article class="ex">
+          <a href="examples/two-floor-cottage-sketch.html"><img src="shots/two-floor-cottage.jpg" width="1686" height="1191" loading="lazy" alt="The first sheet of the two-floor cottage, the ground floor, drawn in the sketch theme at 1:50"></a>
+          <h3>Two-floor cottage</h3>
+          <p>Two plans, two sheets, one scale. Stairs go up on the ground floor and down on the first.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" class="band-dark" aria-labelledby="install-title">
+    <div class="wrap">
+      <p class="dim"><span>05</span> Install</p>
+      <h2 id="install-title">Pick the way you work.</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/floorplan-md
+/plugin install floorplan-md@floorplan-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/floorplan-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/floorplan-md render plan.yaml --out plan.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. Then ask your agent: “Draw a floor plan of my flat.”</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark">floorplan<span>-md</span></p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/floorplan-md">Source on GitHub</a>. The plans are illustrations, not surveys.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

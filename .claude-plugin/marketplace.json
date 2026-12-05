@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "floorplan-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Describe rooms in a short text file and get a clean, scaled floor plan. Install via /plugin marketplace add isatimur/floorplan-md or npx skills add isatimur/floorplan-md.",
+  "plugins": [
+    {
+      "name": "floorplan-md",
+      "source": "./",
+      "description": "floorplan-md skill: rooms in YAML → validate → theme previews → a scaled floor plan, one print-ready sheet per floor.",
+      "homepage": "https://isatimur.github.io/floorplan-md/",
+      "license": "MIT",
+      "keywords": ["floor-plan", "architecture", "printable", "agent-skill"]
+    }
+  ]
+}

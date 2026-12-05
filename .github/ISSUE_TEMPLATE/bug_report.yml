@@ -1,0 +1,51 @@
+name: Bug report
+description: Something renders wrong, the CLI fails, or the skill does the wrong thing.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the report. Please remove anything private from your files first.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you expect, and what did you get? A screenshot helps a lot for layout bugs.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce
+      description: The command you ran, or what you asked your agent.
+      placeholder: node cli/floorplan-md.mjs render plan.yaml --theme blueprint --out plan.html
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Plan file (optional)
+      description: The smallest YAML that shows the bug. Use invented rooms, not a real home.
+      render: yaml
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you installed it
+      options:
+        - Claude Code plugin
+        - skills.sh (npx skills add)
+        - npm / npx
+        - git clone
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Node version, OS and browser
+      placeholder: Node 22, macOS 15, Chrome 131

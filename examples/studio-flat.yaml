@@ -1,0 +1,73 @@
+# A fictional studio flat. Lengths are in metres.
+# x runs left to right, y runs top to bottom, and (0, 0) is the top-left corner.
+title: Studio flat, 4B Wren Court
+subtitle: A fictional one-room flat with a balcony
+units: m
+theme: estate
+north: 20
+drawn_by: floorplan-md example
+date: "2026-03-01"
+
+rooms:
+  - name: Living and sleeping
+    kind: living                  # sets the floor tint; left out, it is guessed from the name
+    rect: [0, 0, 5, 5]            # x, y, width, depth
+    windows:
+      - { wall: north, at: 0.7, width: 1.2 }
+      - { wall: north, at: 3.2, width: 1.4 }
+      - { wall: west, at: 2.0, width: 1.2 }
+    doors:
+      - { wall: south, at: 0.8, width: 1.8, type: sliding }   # out to the balcony
+    furniture:
+      - { type: bed-double, at: [0.6, 0.12] }
+      - { type: coffee-table, at: [0.15, 0.15], size: [0.4, 0.4] }    # bedside tables
+      - { type: coffee-table, at: [2.25, 0.15], size: [0.4, 0.4] }
+      - { type: desk, at: [3.2, 0.12], chairs: 1 }
+      - { type: wardrobe, at: [0.1, 2.5], rotate: 270 }
+      - { type: rug, at: [1.9, 2.4], size: [2.9, 2.1] }
+      - { type: sofa, at: [2.3, 2.5] }
+      - { type: coffee-table, at: [2.65, 3.4], size: [1.2, 0.6] }
+      - { type: armchair, at: [4.0, 3.0], rotate: 90 }
+      - { type: tv-unit, at: [3.0, 4.45], rotate: 180 }
+
+  - name: Kitchen
+    rect: [5, 0, 3, 2]
+    windows:
+      - { wall: north, at: 0.9, width: 1.2 }
+    doors:
+      - { wall: west, at: 0.25, width: 1.5, type: opening }   # open to the living area
+    furniture:
+      - { type: counter, at: [0.1, 0.1], size: [2.8, 0.6] }
+      - { type: sink, at: [0.45, 0.12], size: [0.9, 0.5] }
+      - { type: hob, at: [1.6, 0.12] }
+      - { type: fridge, at: [2.2, 0.1] }
+      - { type: island, at: [0.9, 1.2], size: [1.4, 0.6] }
+
+  - name: Hall
+    rect: [5, 2, 3, 1.2]
+    doors:
+      - { wall: east, at: 0.15, width: 0.95, swing: in }          # the front door
+      - { wall: west, at: 0.15, width: 0.9, swing: out }           # into the living area
+    furniture:
+      - { type: bookcase, at: [0.7, 0.1], size: [1.0, 0.3] }
+
+  - name: Bathroom
+    rect: [5, 3.2, 3, 1.8]
+    show_area: true
+    windows:
+      - { wall: east, at: 0.6, width: 0.6 }
+    doors:
+      - { wall: north, at: 2.0, width: 0.8, hinge: end }
+    furniture:
+      - { type: toilet, at: [0.3, 0.15] }
+      - { type: basin, at: [0.95, 0.15] }
+      - { type: bath, at: [1.2, 1.0], size: [1.7, 0.7] }
+
+  - name: Balcony
+    kind: outdoor
+    rect: [0.8, 5, 3.6, 1.3]
+    walls: false
+    furniture:
+      - { type: table-round, at: [0.4, 0.2], size: [0.6, 0.6], chairs: 2 }
+      - { type: plant, at: [2.9, 0.4], size: [0.5, 0.5] }
+      - { type: plant, at: [3.2, 0.7], size: [0.4, 0.4] }

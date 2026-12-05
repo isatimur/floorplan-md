@@ -1,0 +1,75 @@
+# A fictional café with a terrace. Lengths are in metres.
+# "repeat" copies one table into a grid, and "chairs" puts chairs around it.
+title: Little Heron Café
+subtitle: A fictional café layout with 28 seats
+units: m
+theme: mono
+north: 90
+drawn_by: floorplan-md example
+date: "2026-03-01"
+
+rooms:
+  - name: Café floor
+    kind: dining
+    rect: [0, 0, 9, 7]
+    windows:
+      - { wall: west, at: 1.0, width: 1.6 }
+      - { wall: west, at: 4.0, width: 1.6 }
+      - { wall: south, at: 0.5, width: 2.0 }
+      - { wall: south, at: 6.0, width: 2.0 }
+      - { wall: north, at: 0.8, width: 1.8 }
+    doors:
+      - { wall: south, at: 3.0, width: 1.6, type: double, swing: out }   # the entrance
+      - { wall: east, at: 3.4, width: 1.0, type: opening }       # to the lobby
+    furniture:
+      - { type: bar, at: [4.2, 0.15], size: [4.5, 0.7] }
+      - { type: plant, at: [0.2, 0.2], size: [0.5, 0.5] }
+      - { type: table-rect, at: [1.2, 1.9], size: [0.9, 0.9], chairs: 2, repeat: [2, 2], gap: [1.6, 1.5] }
+      - { type: table-round, at: [5.4, 2.2], size: [0.8, 0.8], chairs: 3, repeat: [2, 2], gap: [1.4, 1.2] }
+
+  - name: Kitchen
+    rect: [9, 0, 3.5, 3.2]
+    windows:
+      - { wall: north, at: 1.2, width: 1.2 }
+    doors:
+      - { wall: west, at: 1.0, width: 1.0, type: opening }
+    furniture:
+      - { type: counter, at: [0.1, 0.1], size: [3.3, 0.6] }
+      - { type: sink, at: [0.4, 0.12], size: [0.9, 0.5] }
+      - { type: hob, at: [1.6, 0.12] }
+      - { type: fridge, at: [2.6, 0.1] }
+      - { type: island, at: [0.7, 1.5], size: [2.0, 0.8] }
+
+  - name: Lobby and store
+    kind: hall
+    rect: [9, 3.2, 3.5, 1.6]
+    doors:
+      - { wall: west, at: 0.2, width: 1.0, type: opening }
+    furniture:
+      - { type: bookcase, at: [0.15, 0.1], size: [3.2, 0.4] }
+
+  - name: WC
+    rect: [9, 4.8, 1.75, 2.2]
+    doors:
+      - { wall: north, at: 0.45, width: 0.8, swing: in }
+    furniture:
+      - { type: toilet, at: [0.6, 1.5], rotate: 180 }
+      - { type: basin, at: [0.1, 1.6] }
+
+  - name: Accessible WC
+    rect: [10.75, 4.8, 1.75, 2.2]
+    doors:
+      - { wall: north, at: 0.45, width: 0.9, swing: in, hinge: end }
+    furniture:
+      - { type: toilet, at: [1.2, 1.5], rotate: 180 }
+      - { type: basin, at: [0.1, 1.6] }
+
+  - name: Terrace
+    kind: outdoor
+    rect: [0.5, 7, 8, 1.6]
+    walls: false
+    furniture:
+      - { type: table-round, at: [0.3, 0.4], size: [0.7, 0.7], chairs: 2 }
+      - { type: table-round, at: [1.4, 0.4], size: [0.7, 0.7], chairs: 2 }
+      - { type: table-round, at: [5.0, 0.4], size: [0.7, 0.7], chairs: 2 }
+      - { type: table-round, at: [6.3, 0.4], size: [0.7, 0.7], chairs: 2 }

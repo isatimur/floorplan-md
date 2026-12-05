@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "floorplan-md",
+  "displayName": "Floorplan MD",
+  "version": "0.1.0",
+  "description": "Describe rooms in a short text file and get a clean, scaled floor plan. Scaled, print-ready sheets in five themes. An illustration, not a survey. Install: /plugin marketplace add isatimur/floorplan-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/floorplan-md/",
+  "repository": "https://github.com/isatimur/floorplan-md",
+  "license": "MIT",
+  "keywords": ["floor-plan", "architecture", "printable", "agent-skill", "claude-code", "claude-skill"]
+}

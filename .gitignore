@@ -1,0 +1,11 @@
+node_modules/
+.cache/
+*.log
+*.tgz
+.DS_Store
+# Output from trying the CLI in the repo
+/*.html
+/*.pdf
+examples/*.html
+examples/*.pdf
+release-notes.md

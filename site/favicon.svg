@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>floorplan-md</title>
+  <rect x="2" y="2" width="60" height="60" rx="8" fill="#0d1b2a"/>
+  <path d="M14 14h36v36H14z" fill="none" stroke="#f3f4f1" stroke-width="4.5" stroke-linejoin="miter"/>
+  <path d="M14 33h19v17M33 33V14" fill="none" stroke="#f3f4f1" stroke-width="3.5"/>
+  <path d="M43 50a9 9 0 0 1 7-8" fill="none" stroke="#f0564c" stroke-width="3" stroke-linecap="round"/>
+</svg>

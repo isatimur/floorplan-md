@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/isatimur/floorplan-md/main/schema/floorplan-md.schema.json",
+  "title": "Floorplan MD plan",
+  "description": "A floor plan as text: rooms, doors, windows and furniture. Write it as YAML or JSON. The engine checks the geometry too (overlapping rooms, doors off a wall, outlines that do not close); this schema checks the shape.",
+  "type": "object",
+  "required": ["title"],
+  "additionalProperties": false,
+  "oneOf": [{ "required": ["rooms"] }, { "required": ["plans"] }],
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120, "description": "The name of the home or building, shown in the title block." },
+    "subtitle": { "type": "string", "maxLength": 120, "description": "A line under the title, such as an address or a note." },
+    "units": { "enum": ["m", "ft"], "default": "m", "description": "The unit of every length in the file." },
+    "scale": {
+      "description": "\"auto\" picks the largest standard scale that fits. Or name one: 1:20 to 1:500 in metres, 3/4\" to 1/16\" per foot (16, 24, 32, 48, 96, 192) in feet.",
+      "oneOf": [{ "const": "auto" }, { "type": "integer", "minimum": 1 }, { "type": "string", "pattern": "^1\\s*:\\s*\\d+$" }],
+      "default": "auto"
+    },
+    "paper": { "enum": ["a4", "a3", "letter"], "default": "a4" },
+    "orientation": { "enum": ["auto", "landscape", "portrait"], "default": "auto" },
+    "theme": { "enum": ["blueprint", "estate", "sketch", "mono", "nordic"], "default": "estate" },
+    "lang": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+      "default": "en",
+      "description": "BCP 47 language tag. Arabic, Hebrew, Persian and Urdu set the page right to left."
+    },
+    "north": { "type": "number", "minimum": -360, "maximum": 360, "default": 0, "description": "Degrees clockwise from the top of the sheet to north." },
+    "walls": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "outer": { "type": "number", "exclusiveMinimum": 0, "description": "Thickness of the outside walls, in the file's units. Default 0.2 m." },
+        "inner": { "type": "number", "exclusiveMinimum": 0, "description": "Thickness of the walls between rooms. Default 0.1 m." }
+      }
+    },
+    "drawn_by": { "type": "string", "maxLength": 60 },
+    "date": { "type": "string", "maxLength": 40 },
+    "revision": { "type": "string", "maxLength": 20 },
+    "rooms": { "$ref": "#/$defs/rooms", "description": "The rooms of a one-floor plan." },
+    "plans": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "description": "Several floors. Each plan is one sheet, all at the same scale.",
+      "items": {
+        "type": "object",
+        "required": ["name", "rooms"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 60, "description": "The floor, such as Ground floor." },
+          "rooms": { "$ref": "#/$defs/rooms" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "number": { "type": "number", "minimum": -10000, "maximum": 10000 },
+    "point": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/$defs/number" } },
+    "rooms": { "type": "array", "minItems": 1, "maxItems": 60, "items": { "$ref": "#/$defs/room" } },
+    "room": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "oneOf": [{ "required": ["rect"] }, { "required": ["points"] }],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "kind": { "enum": ["living", "bedroom", "kitchen", "dining", "bath", "hall", "office", "storage", "outdoor", "public", "other"], "description": "Sets the floor tint. Guessed from the name when left out." },
+        "rect": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "$ref": "#/$defs/number" }, "description": "[x, y, width, depth] of the room, measured to the middle of its walls." },
+        "points": { "type": "array", "minItems": 3, "maxItems": 80, "items": { "$ref": "#/$defs/point" }, "description": "The corners of a room that is not a rectangle, in order around the room. The outline closes by itself." },
+        "walls": { "type": "boolean", "default": true, "description": "false for a terrace or garden with no walls." },
+        "show_area": { "type": "boolean", "default": true },
+        "label_at": { "$ref": "#/$defs/point", "description": "Where to put the room's label, in plan coordinates." },
+        "doors": { "type": "array", "maxItems": 40, "items": { "$ref": "#/$defs/door" } },
+        "windows": { "type": "array", "maxItems": 40, "items": { "$ref": "#/$defs/window" } },
+        "furniture": { "type": "array", "maxItems": 120, "items": { "$ref": "#/$defs/furniture" } }
+      }
+    },
+    "wall": {
+      "description": "north, east, south or west for a rectangle; a wall number from 1 for a polygon (wall 1 runs from point 1 to point 2).",
+      "oneOf": [{ "enum": ["north", "east", "south", "west", "n", "e", "s", "w"] }, { "type": "integer", "minimum": 1 }]
+    },
+    "at": {
+      "description": "Distance along the wall to the near edge of the opening: from the west end of a north or south wall, from the north end of an east or west wall. Or \"center\".",
+      "oneOf": [{ "type": "number", "minimum": 0 }, { "enum": ["center", "centre"] }]
+    },
+    "door": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "wall": { "$ref": "#/$defs/wall" },
+        "at": { "$ref": "#/$defs/at" },
+        "pos": { "$ref": "#/$defs/point", "description": "Instead of wall and at: the centre of the door in plan coordinates. It must lie on a wall of the room." },
+        "width": { "type": "number", "exclusiveMinimum": 0, "description": "Default 0.9 m." },
+        "type": { "enum": ["single", "double", "sliding", "opening"], "default": "single" },
+        "swing": { "enum": ["in", "out"], "default": "in", "description": "Into this room, or out into the next one." },
+        "hinge": { "enum": ["start", "end"], "default": "start" }
+      }
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "wall": { "$ref": "#/$defs/wall" },
+        "at": { "$ref": "#/$defs/at" },
+        "pos": { "$ref": "#/$defs/point" },
+        "width": { "type": "number", "exclusiveMinimum": 0, "description": "Default 1.2 m." }
+      }
+    },
+    "furniture": {
+      "type": "object",
+      "required": ["type", "at"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": ["bed-single", "bed-double", "bed-king", "cot", "sofa", "loveseat", "armchair", "coffee-table", "table-rect", "table-round", "chair", "desk", "wardrobe", "bookcase", "tv-unit", "piano", "counter", "island", "bar", "sink", "hob", "fridge", "washer", "bath", "shower", "toilet", "basin", "stairs", "plant", "rug", "stage"]
+        },
+        "at": { "$ref": "#/$defs/point", "description": "The top-left corner of the item as it lies on the plan, measured from the top-left corner of the room." },
+        "size": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 }, "description": "[width, depth]. Each type has a usual size." },
+        "rotate": { "type": "number", "minimum": -360, "maximum": 360, "default": 0, "description": "Degrees clockwise. 0 puts the back of the item to the north, 90 to the east, 180 to the south, 270 to the west." },
+        "label": { "type": "string", "maxLength": 40 },
+        "chairs": { "type": "integer", "minimum": 0, "maximum": 24, "description": "Chairs around a table, desk or bar." },
+        "repeat": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 1, "maximum": 60 }, "description": "[columns, rows]: copy the item into a grid." },
+        "gap": { "description": "Space between copies: one number, or [across, down].", "oneOf": [{ "type": "number", "minimum": 0 }, { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0 } }] },
+        "direction": { "enum": ["up", "down"], "description": "For stairs: which way the arrow points." }
+      }
+    }
+  }
+}
