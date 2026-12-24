@@ -7,6 +7,10 @@
 
 Describe rooms in a short text file and get a clean, scaled floor plan.
 
+![A 14-second demo: someone asks an agent for a small two-bedroom flat with an open kitchen and a balcony, the agent writes plan.yaml, and the engine draws a 1:75 plan with a title block](site/demo/demo.gif)
+
+A real run, not a mock-up: one sentence in, the agent writes the room file, the engine draws the plan to scale. [Watch the MP4](site/demo/demo.mp4).
+
 ![A fictional studio flat as a floor plan in the estate theme: tinted rooms, charcoal walls, door swings, furniture, dimensions and a navy title block](site/shots/estate.jpg)
 
 floorplan-md is an agent skill for Claude Code, Cursor, Codex and other coding agents, with a zero-dependency Node CLI. Website: https://isatimur.github.io/floorplan-md/
