@@ -76,6 +76,8 @@ function clip(text, maxW, size, charW) {
 
 const T = (cls, x, y, size, content, extra = '') => `<text class="${cls}" x="${n2(x)}" y="${n2(y)}" font-size="${n2(size)}"${extra}>${esc(content)}</text>`;
 
+const WALL_CLEARANCE = 0.8;
+
 /** Lay out the lines of one room label to fit the room. Returns text elements as a string. */
 function roomLabel(room, ctx, obstacles) {
   const { k, f, theme, units } = ctx;
@@ -119,20 +121,21 @@ function roomLabel(room, ctx, obstacles) {
   if (!fitting.length) fitting.push({ parts: [name], at: { area: null, dims: null }, size: base * 0.55, w: availW, h: base * 0.65 });
   let best = null;
   for (const cand of fitting) {
-    const spot = room.labelAt ? { x: room.labelPos[0], y: room.labelPos[1], hit: 0 } : findSpot(room, cand, k, obstacles);
+    const spot = room.labelAt ? { x: room.labelPos[0], y: room.labelPos[1], hit: 0 } : findSpot(room, cand, k, f, obstacles);
     if (!best || spot.hit < best.spot.hit - 1e-9) best = { cand, spot };
     if (spot.hit === 0) break;
   }
   const { cand, spot } = best;
   const here = G.chordAt(room.inner, spot.x, spot.y);
-  const maxW = Math.max(cand.w * 0.9, (here.right - here.left) * k - 2 * f);
+  const toNearestWall = Math.min(spot.x - here.left, here.right - spot.x);
+  const maxW = Math.max(cand.w * 0.9, 2 * (toNearestWall * k - WALL_CLEARANCE * f));
   return emitLabel(cand, ctx.px(spot.x), ctx.py(spot.y), maxW, as, nameText);
 }
 
 /** Find where a label block sits best: inside the room, clear of furniture and door swings, near the middle. */
-function findSpot(room, cand, k, obstacles) {
-  const hw = (cand.w * 1.04) / k / 2;
-  const hh = (cand.h * 1.04) / k / 2;
+function findSpot(room, cand, k, f, obstacles) {
+  const hw = (cand.w * 1.04) / k / 2 + (WALL_CLEARANCE * f) / k;
+  const hh = (cand.h * 1.04) / k / 2 + (WALL_CLEARANCE * f) / k / 2;
   const b = G.bounds(room.inner);
   const c = room.labelPos;
   const near = obstacles.filter((o) => o.x1 > b.minX && o.x0 < b.maxX && o.y1 > b.minY && o.y0 < b.maxY);

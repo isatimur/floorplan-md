@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+- Room names keep clear of the walls. A label beside a wall now shrinks to the space on its short side, so a wide font no longer runs into the wall.
+
 ## [0.1.0] - 2026-12-05
 
 First release.

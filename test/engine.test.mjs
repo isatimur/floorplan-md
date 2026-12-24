@@ -277,6 +277,19 @@ test('right-to-left and non-Latin text', () => {
   for (const s of ['Спальня', '寝室', 'Café – Zürich', 'Квартира']) assert.ok(out.includes(s), s);
 });
 
+test('a label near a wall may only grow as wide as its short side allows', () => {
+  const nameAt = (x) => {
+    const html = renderPlans(doc([room('Den', [0, 0, 6, 3], { label_at: [x, 1.5] })]), { theme: 'estate' }).html;
+    const tag = html.match(/<text class="name"[^>]*>/)[0];
+    return { x: Number(tag.match(/ x="([\d.]+)"/)[1]), max: Number(tag.match(/data-max="([\d.]+)"/)[1]) };
+  };
+  const middle = nameAt(3);
+  const nearWall = nameAt(1);
+  const mmPerMetre = (middle.x - nearWall.x) / 2;
+  assert.ok(nearWall.max < 2 * mmPerMetre, `${nearWall.max} mm is wider than the wall allows`);
+  assert.ok(middle.max > nearWall.max);
+});
+
 test('labels survive odd names: very long, one letter, many words', () => {
   const names = ['x', 'A room with an extremely long name that cannot fit its walls', 'Utility cupboard and boiler room'];
   for (const name of names) {
