@@ -1,6 +1,6 @@
 {
   "name": "floorplan-md",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Describe rooms in a short text file and get a clean, scaled floor plan. Agent skill and zero-dependency Node CLI.",
   "type": "module",
   "bin": {

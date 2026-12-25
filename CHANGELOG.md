@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-25
+
+### Documentation
+
+- The README opens with a video of a real run: one sentence, the script the agent writes, and the result.
+
 ### Fixed
 
 - Room names keep clear of the walls. A label beside a wall now shrinks to the space on its short side, so a wide font no longer runs into the wall.

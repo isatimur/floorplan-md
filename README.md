@@ -7,7 +7,13 @@
 
 Describe rooms in a short text file and get a clean, scaled floor plan.
 
-![A fictional studio flat as a floor plan in the estate theme: tinted rooms, charcoal walls, door swings, furniture, dimensions and a navy title block](site/shots/estate.jpg)
+![A sentence asks an agent for a two-bedroom flat; the agent writes plan.yaml, and a furnished, scaled floor plan appears](docs/demo.gif)
+
+One sentence in, one scaled floor plan out. The video shows a real run, sped up.
+
+```bash
+npx skills add isatimur/floorplan-md
+```
 
 floorplan-md is an agent skill for Claude Code, Cursor, Codex and other coding agents, with a zero-dependency Node CLI. Website: https://isatimur.github.io/floorplan-md/
 
@@ -75,6 +81,8 @@ rooms:
   - name: Kitchen
     rect: [5, 0, 3, 2.5]
 ```
+
+If floorplan-md saves you an evening, a star helps other people find it.
 
 ## Themes
 
