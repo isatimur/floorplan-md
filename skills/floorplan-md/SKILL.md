@@ -4,7 +4,7 @@ description: Turn a short YAML description of rooms, doors, windows and furnitur
 license: MIT
 metadata:
   author: isatimur
-  version: "0.1.0"
+  version: "0.1.1"
   homepage: https://isatimur.github.io/floorplan-md/
   repository: https://github.com/isatimur/floorplan-md
 ---

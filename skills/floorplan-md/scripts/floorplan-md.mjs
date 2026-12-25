@@ -14,7 +14,7 @@ import { ALL_SCALES, scaleLabel } from './lib/units.mjs';
 import { chooseSheet } from './lib/layout.mjs';
 import { THEMES, THEME_IDS, DEFAULT_THEME } from './themes/index.mjs';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 
 const HELP = `floorplan-md ${VERSION}: a short text file to a clean, scaled floor plan
 
